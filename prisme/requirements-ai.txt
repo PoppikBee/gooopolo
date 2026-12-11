@@ -1,0 +1,6 @@
+# Modèle IA (CLIP multilingue). Sur un Mac Apple Silicon, torch utilise le GPU via MPS.
+-r requirements.txt
+torch>=2.2
+open_clip_torch>=2.24
+# Optionnel : lecture des photos HEIC d'iPhone
+pillow-heif>=0.16

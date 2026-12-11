@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Prisme — photothèque</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Prisme<span>photothèque locale</span></div>
+    <form id="search-form" class="search" autocomplete="off">
+      <input id="q" type="search" placeholder="Rechercher : « coucher de soleil sur la mer », « chien dans la neige »…" />
+      <button type="submit">Rechercher</button>
+    </form>
+    <div id="status" class="status"></div>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <section>
+        <h2>Indexer un dossier</h2>
+        <form id="scan-form" class="scan">
+          <input id="folder" type="text" placeholder="/Users/moi/Photos" required />
+          <label class="check"><input id="retag" type="checkbox" /> Tout réanalyser</label>
+          <button type="submit">Lancer</button>
+        </form>
+        <div id="job" class="job" hidden>
+          <div class="bar"><div id="job-bar"></div></div>
+          <p id="job-text"></p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Filtres actifs</h2>
+        <div id="active-kw" class="chips"><em class="muted">Aucun</em></div>
+      </section>
+
+      <section>
+        <h2>Mots-clés</h2>
+        <input id="kw-filter" type="search" class="kw-filter" placeholder="Filtrer…" />
+        <div id="keywords" class="kw-list"></div>
+      </section>
+    </aside>
+
+    <main>
+      <div id="result-info" class="result-info"></div>
+      <div id="grid" class="grid"></div>
+      <p id="empty" class="empty" hidden>Aucune photo. Indexez un dossier pour commencer.</p>
+    </main>
+  </div>
+
+  <dialog id="detail" class="detail">
+    <button class="close" id="detail-close" aria-label="Fermer">×</button>
+    <div class="detail-body">
+      <div class="detail-img"><img id="detail-img" alt="" /></div>
+      <div class="detail-info">
+        <h3 id="detail-name"></h3>
+        <dl id="detail-meta"></dl>
+        <h4>Mots-clés</h4>
+        <div id="detail-kw" class="chips"></div>
+        <form id="add-kw" class="add-kw">
+          <input id="add-kw-input" type="text" placeholder="Ajouter un mot-clé" maxlength="80" />
+          <button type="submit">+</button>
+        </form>
+        <h4>Photos similaires</h4>
+        <div id="similar" class="grid small"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

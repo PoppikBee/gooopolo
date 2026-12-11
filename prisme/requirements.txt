@@ -1,0 +1,5 @@
+# Socle (suffit pour lancer avec PRISME_EMBEDDER=fake)
+fastapi>=0.110
+uvicorn>=0.29
+pillow>=10.0
+numpy>=1.26
